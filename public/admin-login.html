@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="css/admin-login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-icon">🛡️</div>
+
+        <h1>Admin Login</h1>
+        <p>Welcome back! Please sign in.</p>
+
+        <form id="adminLoginForm">
+
+            <label>Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+            <p id="errorMessage"></p>
+
+        </form>
+
+    </div>
+<script src="js/admin-login.js"></script>
+</body>
+</html>

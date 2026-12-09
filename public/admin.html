@@ -1,0 +1,111 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>📋 Admin Panel</h2>
+        <nav>
+            <a href="#dashboard">🏠 Dashboard</a>
+            <a href="#complaints">📢 Complaints</a>
+          <a href="#" onclick="adminLogout(event)">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <header>
+        <h1>Complaint Management Portal</h1>
+        <p>Administrator Dashboard</p>
+    </header>
+
+    <main id="dashboard">
+
+        <h2>Dashboard Overview</h2>
+
+        <section class="stats">
+            <div class="card total">
+                <h3>Total Complaints</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="card unattended">
+                <h3>Unattended</h3>
+                <p id="unattendedCount">0</p>
+            </div>
+
+            <div class="card progress">
+                <h3>In Progress</h3>
+                <p id="progressCount">0</p>
+            </div>
+
+            <div class="card completed">
+                <h3>Completed</h3>
+                <p id="completedCount">0</p>
+            </div>
+        </section>
+
+        <section class="complaints" id="complaints">
+
+            <h2>Recent Complaints</h2>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchComplaint"
+                    placeholder="🔍 Search by ID, Employee or Department..."
+                >
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Equipment</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        <th>Technician</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintTable"></tbody>
+            </table>
+
+        </section>
+
+        <!-- Charts below Recent Complaints -->
+
+        <section class="charts-section">
+            <h2>Complaint Analytics</h2>
+
+            <div class="charts-container">
+
+                <div class="chart-card">
+                    <h3>Complaint Status Distribution</h3>
+                    <canvas id="statusPieChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Complaint Status Trend</h3>
+                    <canvas id="statusBarChart"></canvas>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    
+<header>
+    <div class="user-header">
+        <div>
+            <h1>📋 Complaint Management Portal</h1>
+            <p>Welcome to the User Dashboard</p>
+        </div>
+
+        <button onclick="window.location.href='home.html'">
+            Logout
+        </button>
+    </div>
+</header>
+
+
+    <main>
+        <section class="complaint-form">
+            <h2>Submit a Complaint</h2>
+
+            <form id="complaintForm">
+
+                <label>Employee Name</label>
+                <input type="text" id="name" required>
+
+                <label>Employee ID</label>
+                <input type="text" id="employeeId" required>
+
+                <label>Email</label>
+                <input type="email" id="email" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" id="mobile" required>
+
+                <label>Location</label>
+                <input type="text" id="location" required>
+
+                <label>Department</label>
+                <select id="department" required>
+                    <option value="">Select Department</option>
+                    <option>Computer</option>
+                    <option>Power Electronics</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Equipment</label>
+                <input type="text" id="equipment" required>
+
+                <label>Issue Description</label>
+                <textarea id="description" required></textarea>
+
+                <label>Priority</label>
+                <select id="priority" required>
+                    <option value="">Select Priority</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <button type="submit">Submit Complaint</button>
+
+            </form>
+        </section>
+
+<section class="success-screen" id="successScreen" style="display: none;">
+    <div class="success-icon">✓</div>
+
+    <h2>Complaint Submitted Successfully!</h2>
+
+    <p>Your complaint has been registered successfully.</p>
+
+    <div class="complaint-id-box">
+        <p>Your Complaint ID</p>
+        <h1 id="displayComplaintId">#0</h1>
+    </div>
+
+    <p>Please save this ID to track your complaint status.</p>
+
+    <button onclick="window.location.href='home.html'">
+        Back to Home
+    </button>
+
+    <button onclick="location.reload()">
+        Submit Another Complaint
+    </button>
+</section>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

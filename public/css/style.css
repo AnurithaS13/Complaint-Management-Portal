@@ -1,0 +1,272 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #102a56;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.complaint-form {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.complaint-form h2 {
+    color: #102a56;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #102a56;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.buttons button {
+    min-width: 180px;
+    padding: 15px 25px;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+
+/* User Dashboard Design */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #e0c3fc, #8ec5fc, #fbc2eb);
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(45deg, #553c9a, #764ba2, #f093fb);
+    color: white;
+    padding: 25px 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-header h1 {
+    margin: 0 0 10px;
+}
+
+.user-header p {
+    margin: 0;
+}
+
+.user-header button {
+    background: #ff6b81;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.complaint-form {
+    background: white;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.complaint-form h2 {
+    text-align: center;
+    color: #553c9a;
+    margin-bottom: 25px;
+}
+
+.complaint-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    color: #444;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5c8e8;
+    border-radius: 9px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.complaint-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.complaint-form input:focus,
+.complaint-form select:focus,
+.complaint-form textarea:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 5px rgba(118,75,162,0.2);
+}
+
+.complaint-form button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.complaint-form button:hover {
+    opacity: 0.9;
+}
+
+/* Complaint Success Screen */
+.success-screen {
+    background: white;
+    width: 90%;
+    max-width: 550px;
+    margin: 50px auto;
+    padding: 45px 30px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    color: white;
+    font-size: 50px;
+    line-height: 80px;
+    font-weight: bold;
+}
+
+.success-screen h2 {
+    color: #159957;
+    margin-bottom: 15px;
+}
+
+.success-screen p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.complaint-id-box {
+    background: #f3edff;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 25px 0;
+}
+
+.complaint-id-box h1 {
+    color: #764ba2;
+    font-size: 35px;
+    margin-top: 10px;
+}
+
+.success-screen button {
+    padding: 13px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
