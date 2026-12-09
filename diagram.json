@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -32.4,
+      "left": 195.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 117.6,
+      "left": -123,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 119.15,
+      "left": 144,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -22.6,
+      "left": -163.2,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led1:C", "esp:GND.1", "green", [ "v0" ] ],
+    [ "led1:A", "r2:2", "green", [ "v0" ] ],
+    [ "r2:1", "esp:2", "green", [ "v0" ] ],
+    [ "bz1:2", "esp:4", "green", [ "v38.4", "h201.2", "v-96", "h9.6" ] ],
+    [ "bz1:1", "esp:GND.2", "green", [ "v9.6", "h67.2", "v-230.4", "h163.2", "v38.4" ] ],
+    [ "btn1:1.l", "esp:5", "green", [ "h-28.8", "v-67.2", "h355.2", "v182.4" ] ],
+    [ "btn1:2.r", "esp:GND.3", "green", [ "h38.6", "v-67", "h211.2", "v134.4" ] ]
+  ],
+  "dependencies": {}
+}
