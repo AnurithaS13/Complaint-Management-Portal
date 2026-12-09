@@ -2,6 +2,7 @@
 const express = require("express");
 const Database = require("better-sqlite3");
 const path = require("path");
+const fs = require("fs");
 const session = require("express-session");
 
 const app = express();
@@ -39,9 +40,12 @@ app.use(session({
 }));
 
 // Database Connection
-const db = new Database(
-    process.env.DB_PATH || path.join(__dirname, "../database/complaints.db")
-);
+const dbPath = process.env.DB_PATH ||
+    path.join(__dirname, "../database/complaints.db");
+
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+
+const db = new Database(dbPath);
 
 // Create Complaints Table
 db.exec(`
@@ -85,6 +89,7 @@ app.get("/admin.html", (req, res) => {
     res.sendFile(path.join(__dirname, "../public/admin.html"));
 });
 
+// Home Page
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../public/home.html"));
 });
