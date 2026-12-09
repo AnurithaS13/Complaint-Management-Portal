@@ -7,25 +7,40 @@ const session = require("express-session");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const isProduction = process.env.NODE_ENV === "production";
+
+if (
+    isProduction &&
+    (!process.env.SESSION_SECRET ||
+     !process.env.ADMIN_USERNAME ||
+     !process.env.ADMIN_PASSWORD)
+) {
+    throw new Error("Required security environment variables are missing");
+}
+
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
+
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Session Configuration
 app.use(session({
-    secret: "complaint-portal-secret-key",
+    secret: process.env.SESSION_SECRET || "local-development-secret",
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: isProduction,
         sameSite: "lax"
     }
 }));
 
 // Database Connection
 const db = new Database(
-    path.join(__dirname, "../database/complaints.db")
+    process.env.DB_PATH || path.join(__dirname, "../database/complaints.db")
 );
 
 // Create Complaints Table
@@ -69,9 +84,11 @@ app.get("/admin.html", (req, res) => {
 
     res.sendFile(path.join(__dirname, "../public/admin.html"));
 });
+
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../public/home.html"));
 });
+
 // Serve Website Files
 app.use(express.static(path.join(__dirname, "../public")));
 
@@ -79,7 +96,10 @@ app.use(express.static(path.join(__dirname, "../public")));
 app.post("/api/admin/login", (req, res) => {
     const { username, password } = req.body;
 
-    if (username === "admin" && password === "admin123") {
+    const adminUsername = process.env.ADMIN_USERNAME || "admin";
+    const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+
+    if (username === adminUsername && password === adminPassword) {
         req.session.isAdmin = true;
 
         return res.json({
@@ -124,7 +144,6 @@ function checkAdmin(req, res, next) {
 }
 
 // ESP32 Hardware API
-// Every button press creates a complaint
 app.post("/api/hardware", (req, res) => {
     const { device, status } = req.body;
 
@@ -132,15 +151,8 @@ app.post("/api/hardware", (req, res) => {
         const stmt = db.prepare(`
             INSERT INTO complaints
             (
-                name,
-                employee_id,
-                email,
-                mobile,
-                location,
-                department,
-                equipment,
-                description,
-                priority
+                name, employee_id, email, mobile, location,
+                department, equipment, description, priority
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
@@ -157,10 +169,7 @@ app.post("/api/hardware", (req, res) => {
             "High"
         );
 
-        console.log(
-            "ESP32 Complaint Created:",
-            result.lastInsertRowid
-        );
+        console.log("ESP32 Complaint Created:", result.lastInsertRowid);
 
         return res.status(201).json({
             success: true,
@@ -247,15 +256,8 @@ app.post("/api/complaints", (req, res) => {
         const stmt = db.prepare(`
             INSERT INTO complaints
             (
-                name,
-                employee_id,
-                email,
-                mobile,
-                location,
-                department,
-                equipment,
-                description,
-                priority
+                name, employee_id, email, mobile, location,
+                department, equipment, description, priority
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         `);
